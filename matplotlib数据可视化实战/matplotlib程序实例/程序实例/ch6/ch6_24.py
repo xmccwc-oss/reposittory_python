@@ -1,0 +1,26 @@
+# ch6_24.py
+import numpy as np
+import matplotlib.pyplot as plt
+
+def my_plot(ax, size):
+    ax.plot([1, 3])             # 绘制图表
+    ax.set_xlabel('x 坐标', fontsize=size)
+    ax.set_ylabel('y 坐标', fontsize=size)
+    ax.set_title('资料布局', fontsize=size)    
+
+plt.rcParams["font.family"] = ["Microsoft JhengHei"]
+plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["figure.facecolor"] = "lightyellow"
+fsize = 24                  # 字号                           
+ax1 = plt.subplot(2,2,1)    # 建立图表
+my_plot(ax1,fsize)
+ax2 = plt.subplot(2,2,2)    # 建立图表
+my_plot(ax2,fsize)
+ax3 = plt.subplot(2,2,3)    # 建立图表
+my_plot(ax3,fsize)
+ax4 = plt.subplot(2,2,4)    # 建立图表
+my_plot(ax4,fsize)
+plt.show()
+
+
+
