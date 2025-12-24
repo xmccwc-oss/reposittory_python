@@ -1,4 +1,6 @@
 import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.ticker import MultipleLocator,FuncFormatter
 
 # plt.rcParams['mathtext.default'] ='regular'
 
@@ -119,9 +121,36 @@ def ch8_21():
     plt.savefig("ch8_21.png", dpi=300)
     plt.show()
 
+def ch8_22():
+    # plt.rcParams['mathtext.fontset'] = 'dejavusans'
+    # plt.rcParams['mathtext.fontset'] = 'dejavuserif'
+    # plt.rcParams['mathtext.fontset'] = 'cm'
+    # plt.rcParams['mathtext.fontset'] = 'stix'
+    plt.rcParams['mathtext.fontset'] = 'stixsans'
+    plt.title(r"$y(t) = A\/cos(2\pi \omega t)$", fontsize=20,color='b',fontweight='bold')
+    plt.savefig("ch8_22.png", dpi=300)
+    plt.show()
 
+def ch8_23():
+    def piformat(x,pos):
+        """刻度间距是1/2Pi"""
+        return r"$\frac{%d\pi}{%d}$" % (int(np.round(x/(np.pi/2))),2)
 
-
+    plt.rcParams['font.family'] = ['Microsoft JhengHei']
+    plt.rcParams['axes.unicode_minus'] = False
+    x=np.linspace(0,2*np.pi,100)
+    y=np.sin(x)
+    fig=plt.figure()
+    ax=fig.add_subplot()
+    ax.plot(x,y,label="sin(x)",color='g',linewidth=3)
+    # 建立刻度间距pi/2
+    ax.xaxis.set_major_locator(MultipleLocator(np.pi/2))
+    # 建立刻度标签
+    ax.xaxis.set_major_formatter(FuncFormatter(piformat))
+    plt.title('sin()函数的刻度标签是数学符号')
+    plt.grid(True)
+    plt.savefig("ch8_24.png", dpi=300)
+    plt.show()
 
 
 
@@ -145,8 +174,12 @@ if __name__ == '__main__':
     # ch8_17()
     # ch8_18()
     # ch8_19()
-    ch8_20()
-    ch8_21()
+    # ch8_20()
+    # ch8_21()
+    # ch8_22()
+    ch8_23()
+
+
 
 
 
